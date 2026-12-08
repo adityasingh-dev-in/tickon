@@ -7,11 +7,13 @@ import { AuthService } from './auth.service.js';
 import { JwtStrategy } from './jwt.strategy.js';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { AuthInterceptor } from './auth.interceptor.js';
+import { MailService } from '../mail/mail.service.js';
+import { JwtAuthGuard } from './guards/jwt-auth.guard.js';
 
 @Module({
   imports: [
     PrismaModule,
-    PassportModule,
+    PassportModule.register({defaultStrategy: 'jwt'}),
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -24,7 +26,7 @@ import { AuthInterceptor } from './auth.interceptor.js';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtService, JwtStrategy, AuthInterceptor],
-  exports: [AuthService],
+  providers: [AuthService, JwtStrategy, JwtAuthGuard, AuthInterceptor, MailService],
+  exports: [AuthService, JwtAuthGuard],
 })
 export class AuthModule {}

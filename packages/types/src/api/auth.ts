@@ -15,3 +15,17 @@ export interface AuthResponse {
   user: SafeUser;
   message?: string;
 }
+
+export interface SendOtpDto {
+  email: string;
+}
+
+export interface VerifyOtpDto {
+  email: string;
+  code: string;
+}
+
+export interface ResetPasswordDto {
+  resetToken: string;
+  newPassword: string;
+}
