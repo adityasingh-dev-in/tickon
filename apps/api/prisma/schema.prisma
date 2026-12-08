@@ -235,3 +235,14 @@ model ActivityLog {
   @@index([projectId, entityType, entityId])
 }
 
+
+model EmailOtp {
+  id        String     @id @default(cuid())
+  email     String
+  codeHash  String     // Store SHA-256 hash of the code, never plain-text
+  attempts  Int        @default(0) // Rate limiting/brute force safeguard
+  expiresAt DateTime
+  createdAt DateTime   @default(now())
+
+  @@index([email])
+}
